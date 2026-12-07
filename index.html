@@ -1,4 +1,15 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}mjx-container[jax="SVG"]{display:inline-block!important;margin:0!important;max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;color:inherit}
+mjx-container[jax="SVG"]::-webkit-scrollbar{display:none}
+.opt span,.bsrow span,.qtext,.expl,.m-ans,.fc-text{min-width:0;overflow-wrap:anywhere}
+#q{background:var(--card);color:var(--strong);border:1.5px solid color-mix(in srgb,var(--muted) 55%,var(--line))}
+#q::placeholder{color:var(--muted);opacity:1}
+#q:focus{outline:none;border-color:var(--secondary);box-shadow:0 0 0 3px color-mix(in srgb,var(--secondary) 28%,transparent)}
+.bnav.five{grid-template-columns:repeat(5,1fr)}
+
+.mathblock{display:block;margin:10px 0;overflow-x:auto;max-width:100%;text-align:center}.prose ul{margin:8px 0 8px 1.2em;padding:0}.prose li{margin:4px 0}.prose p+ul,.prose ul+p{margin-top:8px}
+</style><script>window.MathJax={startup:{typeset:false,ready:function(){MathJax.startup.defaultReady();MathJax.startup.promise.then(function(){window.__cfMathOK=true;window.dispatchEvent(new Event('cf-math-ready'))})}},tex:{inlineMath:[['\\(','\\)']],packages:{'[+]':['mhchem']}},svg:{fontCache:'none'},options:{enableMenu:false}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js" onerror="console.warn('MathJax tidak termuat; memakai teks biasa')"></script>
+</head><body>
 <title>ChemistFun</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -277,6 +288,9 @@ sup,sub{line-height:0;font-size:.7em}
 .qn.cur{outline:3px solid var(--secondary);outline-offset:1px}
 .qn.ok{background:var(--success-soft);border-color:var(--success);color:var(--success-ink)}
 .qn.bad{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.qn.ans{background:color-mix(in srgb,var(--secondary) 18%,var(--card));border-color:var(--secondary);color:var(--strong)}
+.qn.flag{background:color-mix(in srgb,#f59e0b 24%,var(--card));border-color:#f59e0b;color:var(--strong);position:relative}
+.qn.flag::after{content:'⚑';position:absolute;top:-6px;right:-3px;font-size:11px}
 .bsrow{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card)}
 .bsrow.ok{border-color:var(--success);background:var(--success-soft)}
 .bsrow.bad{border-color:var(--accent);background:var(--accent-soft)}
@@ -381,7 +395,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--secondary);outli
   .side.open{transform:none}
   .side .item,.side summary{min-height:46px}
   .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
-  .bnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--card);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));box-shadow:0 -4px 16px rgba(15,23,42,.06)}
+  .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--card);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));box-shadow:0 -4px 16px rgba(15,23,42,.06)}
   .bnav a,.bnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border:0;background:none;color:var(--muted);font:inherit;font-size:11.5px;font-weight:600;text-decoration:none;border-radius:12px;cursor:pointer}
   .bnav .ic{font-size:20px;line-height:1}
   .bnav .on{color:var(--primary);background:var(--soft,rgba(79,70,229,.1))}
@@ -492,7 +506,44 @@ function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(M
 var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
 function sup(c){return c>0?(c>1?c:'')+'+':c<0?(c<-1?-c:'')+'−':''}
 function toast(t){var el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){el.hidden=true},2400)}
-function para(t){return String(t).split(/\n{2,}/).map(function(p){return '<p>'+esc(p).replace(/\n/g,'<br>')+'</p>'}).join('')}
+/* ---------- Markdown ringan + rumus ($...$, $$...$$) untuk materi ---------- */
+var MATH_DD=/\$\$((?:(?!\n[ \t]*\n)[\s\S])+?)\$\$/g,
+    MATH_D=/(^|[^\\$])\$(?![\s$])((?:\\.|(?!\n[ \t]*\n)[^$\\])+?)(?<![\s\\])\$(?![\d$])/g;
+/* Ganti blok rumus dengan penanda (supaya ** dan * di dalam rumus tidak dirusak), kembalikan sebagai \(...\) */
+function mathHide(t,store){
+  t=String(t).replace(MATH_DD,function(m,b){store.push('<span class="mathblock">\\(\\displaystyle '+esc(b.replace(/\s+/g,' ').trim())+'\\)</span>');return '\uE000'+(store.length-1)+'\uE001'});
+  t=t.replace(MATH_D,function(m,pre,b){store.push('\\('+esc(b.replace(/\s+/g,' ').trim())+'\\)');return pre+'\uE000'+(store.length-1)+'\uE001'});
+  return t;
+}
+function mathShow(h,store){return h.replace(/\uE000(\d+)\uE001/g,function(m,i){return store[+i]})}
+/* **tebal**, *miring*, `kode` pada teks yang SUDAH di-escape dan bebas rumus */
+function formatInlineMd(h){
+  return h.replace(/\*\*(?=\S)([\s\S]+?)(?<=\S)\*\*/g,'<strong>$1</strong>')
+          .replace(/(^|[^*\w])\*(?![\s*])([^*\n]+?)(?<![\s*])\*(?![*\w])/g,'$1<em>$2</em>')
+          .replace(/`([^`\n]+)`/g,'<code>$1</code>');
+}
+var LI_RE=/^\s*(?:[-*•▪●])\s+(.*)$/;
+function para(t){
+  var store=[],src=mathHide(String(t),store);
+  return src.split(/\n{2,}/).map(function(blk){
+    var lines=blk.split('\n'),out='',ul=null,txt=[];
+    function flushTxt(){if(txt.length){out+='<p>'+txt.join('<br>')+'</p>';txt=[]}}
+    function flushUl(){if(ul){out+='<ul>'+ul.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>';ul=null}}
+    lines.forEach(function(l){
+      if(!l.trim())return;
+      var m=l.match(LI_RE);
+      if(m){flushTxt();(ul=ul||[]).push(formatInlineMd(esc(m[1])));}
+      else{flushUl();txt.push(formatInlineMd(esc(l.trim())))}
+    });
+    flushTxt();flushUl();
+    return mathShow(out,store);
+  }).join('');
+}
+/* Versi teks polos (untuk widget flashcard/slider): buang penanda Markdown di luar rumus */
+function mdPlain(t){
+  var store=[],s=mathHide(String(t),store).replace(/\*\*(?=\S)([\s\S]+?)(?<=\S)\*\*/g,'$1').replace(/(^|[^*\w])\*(?![\s*])([^*\n]+?)(?<![\s*])\*(?![*\w])/g,'$1$2');
+  return s.replace(/\uE000(\d+)\uE001/g,function(m,i){return store[+i].replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'")});
+}
 function nuc(z,a,sym,ch){return '<span class="nuc-note"><span class="nuc-nums"><span>'+a+'</span><span>'+z+'</span></span><span class="nuc-sym">'+esc(sym)+(ch?'<sup>'+sup(ch)+'</sup>':'')+'</span></span>'}
 
 /* ---------- State ---------- */
@@ -566,7 +617,7 @@ function srchIndex(){
   var out=[];
   getMaterials().forEach(function(c){c.subtopics.forEach(function(s){out.push({kind:'Materi',title:s.title,sub:c.chapter_name,text:s.content||'',go:function(){location.hash='#'+s.sub_id}})});
     out.push({kind:'Bab',title:c.chapter_name,sub:c.subtopics.length+' subbab',text:'',go:function(){location.hash='#'+c.chapter_id}})});
-  [['Latihan soal','Mode latihan dengan pembahasan','#latihan'],['Upload materi','Ubah file jadi materi dan soal','#upload']].forEach(function(x){out.push({kind:'Menu',title:x[0],sub:x[1],text:'',go:function(){location.hash=x[2]}})});
+  [['Latihan soal','Mode latihan dengan pembahasan','#latihan'],['Flashcards','Indikator, deret Volta, gugus fungsi, konsep kunci','#flashcards'],['Upload materi','Ubah file jadi materi dan soal','#upload']].forEach(function(x){out.push({kind:'Menu',title:x[0],sub:x[1],text:'',go:function(){location.hash=x[2]}})});
   return out;
 }
 function hl(t,q){var i=t.toLowerCase().indexOf(q);if(i<0)return esc(t);return esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length))}
@@ -671,6 +722,8 @@ function route(){
   if(h==='admin'){adminOn=true;save()}
   renderSide(mats,h);renderTab(h);
   if(h==='beranda')viewHome(mats);
+  else if(h==='ujian'){viewExam(mats)}
+  else if(h==='flashcards'){viewFlash(mats)}
   else if(h.indexOf('latihan')===0){var f=h.length>8?h.slice(8):'all';if(!quiz||quiz.filter!==f)startQuiz(f);viewQuiz(mats)}
   else if(h==='upload'){viewUpload(mats)}
   else if(h==='admin'){viewAdmin(mats)}
@@ -694,7 +747,7 @@ function renderSide(mats,h){
     c.subtopics.forEach(function(s){html+='<a href="#'+s.sub_id+'" class="'+(h===s.sub_id?'on':'')+'"'+(h===s.sub_id?' aria-current="page"':'')+'><span class="dot'+(prog.done[s.sub_id]?' done':'')+'" aria-hidden="true"></span><span>'+esc(s.title)+'</span></a>'});
     html+='</div></details>';
   });
-  html+='<div class="nav-label">Ujian</div><a class="item'+(h.indexOf('latihan')===0?' on':'')+'" href="#latihan"><span class="ico" aria-hidden="true">🧠</span>Latihan Soal</a><div class="nav-label">Tambah materi</div><a class="item'+(h==='upload'?' on':'')+'" href="#upload"><span class="ico" aria-hidden="true">📤</span>Upload File</a>';
+  html+='<div class="nav-label">Ujian</div><a class="item'+(h.indexOf('latihan')===0?' on':'')+'" href="#latihan"><span class="ico" aria-hidden="true">🧠</span>Latihan Soal</a><a class="item'+(h==='ujian'?' on':'')+'" href="#ujian"><span class="ico" aria-hidden="true">⏱</span>Ujian CBT</a><a class="item'+(h==='flashcards'?' on':'')+'" href="#flashcards"><span class="ico" aria-hidden="true">🃏</span>Flashcards</a><div class="nav-label">Tambah materi</div><a class="item'+(h==='upload'?' on':'')+'" href="#upload"><span class="ico" aria-hidden="true">📤</span>Upload File</a>';
   if(adminOn)html+='<div class="nav-label">Pengelola</div><a class="item'+(h==='admin'?' on':'')+'" href="#admin"><span class="ico" aria-hidden="true">🛠️</span>Tambah Materi</a>';
   html+='</nav><div class="side-foot">'+(adminOn?'<span class="admin-chip">Mode admin aktif</span> <button class="btn ghost small" id="adminOff" style="margin-left:4px">Tutup</button>':'Persiapan UH, PTS, PAS, dan belajar mandiri.')+'</div>';
   side.innerHTML=html;
@@ -703,8 +756,8 @@ function renderSide(mats,h){
 }
 function renderTab(h){
   var on=function(x){return x?' class="on" aria-current="page"':''};
-  var inMat=!(h==='beranda'||h.indexOf('latihan')===0||h==='upload'||h==='admin');
-  $('#bnav').innerHTML='<a href="#beranda"'+on(h==='beranda')+'><span class="ic" aria-hidden="true">🏠</span>Beranda</a><button type="button" id="bnMat"'+on(inMat)+' aria-controls="side"><span class="ic" aria-hidden="true">📚</span>Materi</button><a href="#latihan"'+on(h.indexOf('latihan')===0)+'><span class="ic" aria-hidden="true">📝</span>Latihan</a><a href="#upload"'+on(h==='upload')+'><span class="ic" aria-hidden="true">📤</span>Upload</a>';
+  var inMat=!(h==='beranda'||h==='ujian'||h==='flashcards'||h.indexOf('latihan')===0||h==='upload'||h==='admin');
+  $('#bnav').innerHTML='<a href="#beranda"'+on(h==='beranda')+'><span class="ic" aria-hidden="true">🏠</span>Beranda</a><button type="button" id="bnMat"'+on(inMat)+' aria-controls="side"><span class="ic" aria-hidden="true">📚</span>Materi</button><a href="#latihan"'+on(h.indexOf('latihan')===0)+'><span class="ic" aria-hidden="true">📝</span>Latihan</a><a href="#ujian"'+on(h==='ujian')+'><span class="ic" aria-hidden="true">⏱</span>Ujian</a><a href="#upload"'+on(h==='upload')+'><span class="ic" aria-hidden="true">📤</span>Upload</a>';
   $('#bnMat').addEventListener('click',function(){var o=side.classList.toggle('open');$('#scrim').classList.toggle('on',o)});
 }
 function closeDrawer(){side.classList.remove('open');$('#scrim').classList.remove('on');$('#menuBtn').setAttribute('aria-expanded','false')}
@@ -758,9 +811,9 @@ function mountWidget(root,s){
   if(t==='atom_simulation'||t==='atom')return mountAtom(root);
   if(t==='drag_and_drop'&&!s.custom)return mountNaCl(root);
   if(t==='flashcard'&&!s.custom)return mountFlash(root,defaultDeck());
-  if(t==='flashcard'){var cards=cardsFrom(d,s.content);return cards.length?mountFlash(root,cards):mountSteps(root,s.content)}
-  if(t==='drag_drop'||t==='drag_and_drop'){var pr=pairsFrom(d,s.content);return pr.length>=2?mountMatch(root,pr):mountSteps(root,s.content)}
-  if(t==='slider'){return mountSlider(root,d,s.content)}
+  if(t==='flashcard'){var pc=mdPlain(s.content),cards=cardsFrom(d,pc);return cards.length?mountFlash(root,cards):mountSteps(root,pc)}
+  if(t==='drag_drop'||t==='drag_and_drop'){var pc=mdPlain(s.content),pr=pairsFrom(d,pc);return pr.length>=2?mountMatch(root,pr):mountSteps(root,pc)}
+  if(t==='slider'){return mountSlider(root,d,mdPlain(s.content))}
   if(t==='energy_diagram')return mountEnergy(root);
   if(t==='kalorimeter')return mountKalor(root);
   if(t==='bond_calc')return mountBond(root,d);
@@ -774,7 +827,7 @@ function cardsFrom(d,content){
   if(arr)return arr.filter(function(c){return c&&(c.front||c.depan)&&(c.back||c.belakang)}).map(function(c){return {front:'<div class="fc-text">'+esc(c.front||c.depan)+'</div>',back:'<div class="fc-text">'+esc(c.back||c.belakang)+'</div>',hint:'Tebak jawabannya'}});
   return pairsFromText(content).map(function(p){return {front:'<div class="fc-text">'+esc(p.term)+'</div>',back:'<div class="fc-text">'+esc(p.match)+'</div>',hint:'Apa artinya?'}});
 }
-function pairsFromText(t){var o=[];String(t).split(/\n/).forEach(function(l){var m=l.match(/^\s*[-•*]?\s*([^:]{2,40}):\s*(.{3,})$/);if(m)o.push({term:m[1].trim(),match:m[2].trim()})});return o}
+function pairsFromText(t){var o=[];mdPlain(t).split(/\n/).forEach(function(l){var m=l.match(/^\s*[-•*]?\s*([^:]{2,40}):\s*(.{3,})$/);if(m)o.push({term:m[1].trim(),match:m[2].trim()})});return o}
 function pairsFrom(d,content){
   var arr=Array.isArray(d)?d:(d&&d.pairs)||null;
   if(arr)return arr.filter(function(p){return p&&(p.term||p.istilah)&&(p.match||p.arti)}).map(function(p){return {term:String(p.term||p.istilah),match:String(p.match||p.arti)}});
@@ -872,6 +925,14 @@ function mountFlash(root,items){
   $('#fx',root).addEventListener('click',function(){go(1)});
   $('#fk',root).addEventListener('click',function(){if(known[i])delete known[i];else known[i]=true;draw()});
   draw();
+  if(window.__fcKey)document.removeEventListener('keydown',window.__fcKey);
+  window.__fcKey=function(e){
+    if(!document.body.contains(root)||!$('#modal').hidden||e.ctrlKey||e.metaKey||e.altKey)return;
+    var t=e.target,tag=t&&t.tagName;if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||(t&&t.isContentEditable))return;
+    if(e.key==='ArrowRight'){e.preventDefault();go(1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}
+    else if((e.key===' '||e.code==='Space')&&tag!=='BUTTON'&&tag!=='A'){e.preventDefault();flip=!flip;draw()}
+  };
+  document.addEventListener('keydown',window.__fcKey);
 }
 
 /* ---------- Widget: NaCl tarik & lepas ---------- */
@@ -1193,16 +1254,7 @@ function viewQuiz(mats){
       if(left<=0){clearInterval(window.__examT);window.__examT=null;quiz.exam=null;quiz.view='r';viewQuiz(getMaterials());toast('Waktu habis. Berikut hasilmu.')}};
     tick();window.__examT=setInterval(tick,1000);
   }
-  $('#tExam').addEventListener('click',function(){
-    $('#tb').innerHTML='<span style="font-size:14px">Ujian: 20 soal acak dari semua bab, waktu 30 menit. Jawaban lama untuk soal-soal itu direset. Mulai?</span><button class="btn small" id="xYes">Mulai ujian</button><button class="btn ghost small" id="xNo">Batal</button>';
-    $('#xNo').addEventListener('click',function(){viewQuiz(getMaterials())});
-    $('#xYes').addEventListener('click',function(){
-      var ids=shuffle(getQuestions()).slice(0,20).map(function(q){return q.q_id});
-      ids.forEach(function(id){delete prog.ans[id];delete prog.quiz[id]});save();
-      startQuiz('all',{only:ids,shuffle:true});quiz.filter='ujian';quiz.i=0;quiz.exam={end:Date.now()+30*60000};
-      viewQuiz(getMaterials());window.scrollTo(0,0);
-    });
-  });
+  $('#tExam').addEventListener('click',function(){location.hash='#ujian'});
   $('#tShuf').addEventListener('click',function(){startQuiz(quiz.filter,{shuffle:!quiz.shuffle});viewQuiz(getMaterials())});
   $('#tWrong').addEventListener('click',function(){var ids=wrongIds(quiz.list);if(!ids.length)return;ids.forEach(function(id){delete prog.ans[id]});save();startQuiz(quiz.filter,{only:ids});viewQuiz(getMaterials());window.scrollTo(0,0)});
   $('#tReset').addEventListener('click',function(){
@@ -1311,6 +1363,201 @@ function bindR(){
   $('#rvWrong').addEventListener('click',function(){$('#tWrong').click()});
 }
 
+/* ---------- Ujian CBT (Langkah D) ---------- */
+var ex=store('examrun',null),exHist=store('history',[]);
+function exSave(){store('examrun',null,ex)}
+function exAns(q){var d=ex.a[q.q_id],t=qtype(q);if(d==null)return false;return t==='pg'?d!==null:t==='mcma'?d.length>0:t==='isian'?String(d).trim()!=='':d.some(function(x){return x!==null})}
+function exStat(){var n=ex.ids.length,a=0,f=0;ex.list.forEach(function(q){if(exAns(q))a++;if(ex.f[q.q_id])f++});return{n:n,a:a,f:f,u:n-a}}
+function exFmt(s){return ('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2)}
+function viewExam(mats){
+  if(window.__examT){clearInterval(window.__examT);window.__examT=null}
+  if(ex&&ex.phase==='run'){ex.list=ex.ids.map(function(id){return getQuestions().filter(function(q){return q.q_id===id})[0]}).filter(Boolean);return exRun(mats)}
+  if(ex&&ex.phase==='result')return exResult(mats);
+  exSetup(mats);
+}
+var exCfg={f:'all',n:20,m:30};
+function exSetup(mats){
+  var pool=exCfg.f==='all'?getQuestions():getQuestions().filter(function(q){return q.chapter_ref===exCfg.f}),mx=pool.length;
+  var chips=function(key,vals,lab){return vals.map(function(v){return '<button class="fchip" data-k="'+key+'" data-v="'+v+'" aria-pressed="'+(exCfg[key]===v)+'">'+lab(v)+'</button>'}).join('')};
+  var h='<div class="page"><header><span class="kicker">Mode ujian</span><h1 class="title" style="margin-top:6px">Ujian CBT</h1><p class="muted" style="margin-top:8px;max-width:60ch">Seperti ujian sungguhan: ada timer, pembahasan baru muncul setelah selesai, dan soal yang ragu-ragu bisa ditandai. Mau belajar dengan pembahasan langsung? Pakai <a href="#latihan">Mode Latihan</a>.</p></header>';
+  h+='<section class="card"><p class="kicker">Bab</p><div class="chips-row"><button class="fchip" data-k="f" data-v="all" aria-pressed="'+(exCfg.f==='all')+'">Semua bab</button>'+mats.map(function(c){return '<button class="fchip" data-k="f" data-v="'+c.chapter_id+'" aria-pressed="'+(exCfg.f===c.chapter_id)+'">'+esc(c.chapter_name.split(':')[0])+'</button>'}).join('')+'</div>';
+  h+='<p class="kicker" style="margin-top:14px">Jumlah soal (tersedia '+mx+')</p><div class="chips-row">'+chips('n',[10,20,30],function(v){return v+' soal'})+'</div>';
+  h+='<p class="kicker" style="margin-top:14px">Durasi</p><div class="chips-row">'+chips('m',[15,30,45,60],function(v){return v+' menit'})+'</div>';
+  h+='<div class="row" style="margin-top:20px"><button class="btn" id="exGo"'+(mx?'':' disabled')+'>Mulai ujian ('+Math.min(exCfg.n,mx)+' soal, '+exCfg.m+' menit)</button></div></section>';
+  if(exHist.length)h+='<section class="card" style="margin-top:16px"><p class="kicker">Riwayat skor</p>'+exHist.slice(0,10).map(function(r){return '<div class="row" style="justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)"><span>'+new Date(r.t).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})+' · '+esc(r.cn)+' · '+r.n+' soal</span><b>'+r.pct+'% ('+r.sc+'/'+r.n+') · '+exFmt(r.secs)+'</b></div>'}).join('')+'<div class="row" style="margin-top:12px"><button class="btn ghost small" id="exClr">Hapus riwayat</button></div></section>';
+  main.innerHTML=h+'</div>';
+  $$('[data-k]',main).forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.v;exCfg[b.dataset.k]=b.dataset.k==='f'?v:+v;exSetup(mats)})});
+  var go=$('#exGo');if(go)go.addEventListener('click',function(){
+    var L=shuffle(pool).slice(0,exCfg.n);
+    ex={phase:'run',ids:L.map(function(q){return q.q_id}),a:{},f:{},i:0,end:Date.now()+exCfg.m*60000,start:Date.now(),f0:exCfg.f,m:exCfg.m};exSave();viewExam(mats);window.scrollTo(0,0)});
+  var cl=$('#exClr');if(cl)cl.addEventListener('click',function(){exHist=[];store('history',null,exHist);exSetup(mats)});
+}
+function exNav(){var cur=ex.i;return ex.list.map(function(q,i){var c=(i===cur?' cur':'')+(ex.f[q.q_id]?' flag':exAns(q)?' ans':'');return '<button class="qn'+c+'" data-go="'+i+'" aria-label="Soal '+(i+1)+(ex.f[q.q_id]?', ragu-ragu':exAns(q)?', terjawab':', belum dijawab')+'">'+(i+1)+'</button>'}).join('')}
+function exRun(mats){
+  var q=ex.list[ex.i],t=qtype(q),n=ex.list.length;
+  if(!ex.a.hasOwnProperty(q.q_id))ex.a[q.q_id]=t==='pg'?null:t==='mcma'?[]:t==='isian'?'':q.statements.map(function(){return null});
+  var d=ex.a[q.q_id],st=exStat();
+  var h='<div class="page"><div class="card" style="position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="chip" id="exT" style="font-weight:700" role="timer" aria-label="Sisa waktu">⏱ --:--</span><span class="muted" style="font-size:13px">Terjawab '+st.a+'/'+n+' · Ragu-ragu '+st.f+' · Belum '+st.u+'</span><button class="btn small" id="exFin" style="margin-left:auto">Selesai</button></div>';
+  h+='<div class="qnav" id="exNav" role="group" aria-label="Nomor soal" style="margin:12px 0">'+exNav()+'</div>';
+  h+='<section class="card"><div class="qhead"><span>Soal '+(ex.i+1)+' dari '+n+'</span><span class="chip">'+{pg:'Pilihan ganda',mcma:'Pilih semua yang benar',bs:'Benar atau salah',isian:'Isian singkat'}[t]+'</span></div><h2 class="qtext" id="qt">'+nl(q.question_text)+'</h2>';
+  if(t==='bs'){h+='<div class="opts" role="group" aria-labelledby="qt">'+q.statements.map(function(s,i){return '<div class="bsrow"><span style="flex:1 1 240px">'+esc(s.text)+'</span><span class="tf"><button class="tfb" data-s="'+i+'" data-v="1" aria-pressed="'+(d[i]===true)+'">Benar</button><button class="tfb" data-s="'+i+'" data-v="0" aria-pressed="'+(d[i]===false)+'">Salah</button></span></div>'}).join('')+'</div>'}
+  else if(t==='isian'){h+='<div class="isian"><label class="sr" for="iso">Jawabanmu</label><div class="iso-row"><input id="iso" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="'+esc(d||'')+'" placeholder="Ketik angka jawabanmu">'+(q.unit?'<span class="unit">'+esc(q.unit)+'</span>':'')+'</div></div>'}
+  else{if(t==='mcma')h+='<p class="muted" style="font-size:13px;margin:-8px 0 12px">Pilih semua jawaban yang benar (lebih dari satu).</p>';
+    h+='<div class="opts" role="group" aria-labelledby="qt">'+q.options.map(function(o,i){var p=splitOpt(o),sel=t==='pg'?sameOpt(d,o):d.some(function(x){return sameOpt(x,o)});return '<button class="opt" data-i="'+i+'" aria-pressed="'+sel+'"><span class="lt">'+(p.l||String.fromCharCode(65+i))+'</span><span>'+esc(p.t)+'</span></button>'}).join('')+'</div>'}
+  h+='<div class="row" style="margin-top:20px;justify-content:space-between"><button class="btn soft" id="exFlag" aria-pressed="'+!!ex.f[q.q_id]+'">'+(ex.f[q.q_id]?'⚑ Batal ragu-ragu':'⚑ Tandai ragu-ragu')+'</button><div class="row"><button class="btn ghost" id="exPrv"'+(ex.i===0?' disabled':'')+'>← Sebelumnya</button><button class="btn" id="exNxt"'+(ex.i===n-1?' disabled':'')+'>Berikutnya →</button></div></div></section></div>';
+  main.innerHTML=h;
+  var redraw=function(){exSave();exRun(mats)};
+  $$('.qn',main).forEach(function(b){b.addEventListener('click',function(){ex.i=+b.dataset.go;redraw();window.scrollTo(0,0)})});
+  $$('.opt',main).forEach(function(b){b.addEventListener('click',function(){var o=q.options[+b.dataset.i];if(t==='pg')ex.a[q.q_id]=sameOpt(d,o)?null:o;else{var k=-1;d.forEach(function(x,j){if(sameOpt(x,o))k=j});if(k>=0)d.splice(k,1);else d.push(o)}redraw();var el=$('[data-i="'+b.dataset.i+'"]',main);if(el)el.focus()})});
+  $$('.tfb',main).forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.v==='1';d[+b.dataset.s]=d[+b.dataset.s]===v?null:v;redraw();var el=$('[data-s="'+b.dataset.s+'"][data-v="'+b.dataset.v+'"]',main);if(el)el.focus()})});
+  var io=$('#iso');if(io)io.addEventListener('input',function(){ex.a[q.q_id]=io.value;exSave();$('#exNav').innerHTML=exNav();$$('#exNav .qn',main).forEach(function(b){b.addEventListener('click',function(){ex.i=+b.dataset.go;redraw()})})});
+  $('#exFlag').addEventListener('click',function(){ex.f[q.q_id]=!ex.f[q.q_id];redraw()});
+  $('#exPrv').addEventListener('click',function(){ex.i--;redraw();window.scrollTo(0,0)});
+  $('#exNxt').addEventListener('click',function(){ex.i++;redraw();window.scrollTo(0,0)});
+  $('#exFin').addEventListener('click',function(){var s=exStat();
+    openModal('<h2 id="m-title" style="font-size:22px">Selesaikan ujian?</h2><p style="margin-top:10px">Terjawab <b>'+s.a+'</b> dari '+s.n+' soal. Belum dijawab <b>'+s.u+'</b>, ragu-ragu <b>'+s.f+'</b>. Setelah selesai, jawaban tidak bisa diubah.</p><div class="row" style="margin-top:22px;justify-content:flex-end"><button class="btn ghost" id="mClose">Kembali</button><button class="btn" id="mYes">Selesaikan</button></div>');
+    $('#mClose').addEventListener('click',closeModal);$('#mYes').addEventListener('click',function(){closeModal();exFinish(mats)});$('#mClose').focus()});
+  var tick=function(){if(!ex||ex.phase!=='run'||location.hash!=='#ujian'){clearInterval(window.__examT);window.__examT=null;return}var left=Math.max(0,Math.round((ex.end-Date.now())/1000)),e=$('#exT');if(e){e.textContent='⏱ '+exFmt(left);if(left<=60)e.style.color='var(--accent-ink)'}
+    if(left<=0){clearInterval(window.__examT);window.__examT=null;toast('Waktu habis. Berikut hasilmu.');exFinish(mats)}};
+  tick();window.__examT=setInterval(tick,1000);
+}
+function exFinish(mats){
+  var secs=Math.min(ex.m*60,Math.round((Date.now()-ex.start)/1000)),sc=ex.list.filter(function(q){return ex.a[q.q_id]!=null&&exAns(q)&&isOk(q,ex.a[q.q_id])}).length,n=ex.list.length;
+  var cn=ex.f0==='all'?'Semua bab':(mats.filter(function(c){return c.chapter_id===ex.f0})[0]||{chapter_name:ex.f0}).chapter_name.split(':')[0];
+  if(window.__examT){clearInterval(window.__examT);window.__examT=null}
+  ex.phase='result';ex.res={sc:sc,n:n,secs:secs,pct:Math.round(sc*100/n)};exSave();
+  exHist.unshift({t:Date.now(),n:n,sc:sc,pct:ex.res.pct,secs:secs,cn:cn});exHist=exHist.slice(0,20);store('history',null,exHist);
+  exResult(mats);window.scrollTo(0,0);
+}
+function exResult(mats){
+  var r=ex.res,list=ex.ids.map(function(id){return getQuestions().filter(function(q){return q.q_id===id})[0]}).filter(Boolean),by={};
+  var nm={};mats.forEach(function(c){nm[c.chapter_id]=c.chapter_name.split(':')[0]});
+  list.forEach(function(q){var k=q.chapter_ref,ok=exAnsOf(q)&&isOk(q,ex.a[q.q_id]);by[k]=by[k]||{s:0,n:0};by[k].n++;if(ok)by[k].s++});
+  function exAnsOf(q){var d=ex.a[q.q_id],t=qtype(q);if(d==null)return false;return t==='pg'?d!==null:t==='mcma'?d.length>0:t==='isian'?String(d).trim()!=='':d.some(function(x){return x!==null})}
+  var h='<div class="page"><section class="card"><div class="score"><div style="position:relative;width:110px;height:110px">'+ringSvg(r.pct,r.pct>=50?'var(--success)':'var(--accent)')+'<b style="position:absolute;inset:0;display:grid;place-items:center;font-size:22px;color:var(--strong)">'+r.pct+'%</b></div><div><h2 style="font-size:22px">'+r.sc+' dari '+r.n+' soal benar</h2><p class="muted" style="margin-top:6px">Waktu dipakai '+exFmt(r.secs)+' dari '+ex.m+' menit.</p></div></div>';
+  h+='<p class="kicker" style="margin-top:18px">Rekap per bab</p>'+Object.keys(by).map(function(k){var b=by[k],p=Math.round(b.s*100/b.n);return '<div style="margin:8px 0"><div class="row" style="justify-content:space-between"><span>'+esc(nm[k]||k)+'</span><b>'+b.s+'/'+b.n+' · '+p+'%</b></div><div class="bar"><i style="width:'+p+'%"></i></div></div>'}).join('');
+  h+='<p class="kicker" style="margin-top:18px">Pembahasan</p>'+list.map(function(q,i){var ok=exAnsOf(q)&&isOk(q,ex.a[q.q_id]),ans=exAnsOf(q);return '<details class="rv '+(ans?(ok?'ok':'bad'):'')+'" style="display:block;padding:10px 12px"><summary style="cursor:pointer"><b>'+(ans?(ok?'✓':'✕'):'–')+'</b> '+(i+1)+'. '+esc(q.question_text.split('\n')[0])+(ex.f[q.q_id]?' ⚑':'')+'</summary><div style="margin-top:8px"><div class="m-ans">Jawabanmu:<br>'+ansHtml(q,ex.a[q.q_id])+'</div><div class="m-ans">Jawaban benar:<br>'+keyHtml(q)+'</div><p style="margin-top:8px">'+nl(q.explanation||'')+'</p></div></details>'}).join('');
+  h+='<div class="row" style="margin-top:20px"><button class="btn" id="exAgain">Ujian baru</button><a class="btn ghost" href="#beranda">Beranda</a></div></section></div>';
+  main.innerHTML=h;
+  $('#exAgain').addEventListener('click',function(){ex=null;exSave();exSetup(mats)});
+}
+
+/* ---------- Halaman Flashcards (Langkah E) ---------- */
+function fcD(f,b,h){return {front:'<div class="fc-text">'+f+'</div>',back:'<div class="fc-text">'+b+'</div>',hint:h||'Tebak dulu, lalu balik kartu.'}}
+function sw(c){return '<span aria-hidden="true" style="display:inline-block;width:16px;height:16px;border-radius:50%;background:'+c+';border:1px solid rgba(0,0,0,.25);vertical-align:-3px;margin:0 3px"></span>'}
+var FC_DECKS=[
+ {id:'ind',name:'Indikator warna',ico:'🧪',cards:[
+  fcD('Metil jingga (trayek pH 3,1–4,4)','Merah di bawah 3,1'+sw('#dc2626')+', kuning di atas 4,4'+sw('#facc15')+'. Cocok untuk titrasi asam kuat dan basa lemah.'),
+  fcD('Metil merah (trayek pH 4,2–6,3)','Merah di bawah 4,2'+sw('#dc2626')+', kuning di atas 6,3'+sw('#facc15')+'.'),
+  fcD('Bromtimol biru (trayek pH 6,0–7,6)','Kuning di bawah 6,0'+sw('#facc15')+', biru di atas 7,6'+sw('#2563eb')+'. Hijau mendekati netral.'),
+  fcD('Fenolftalein (trayek pH 8,3–10,0)','Tak berwarna di bawah 8,3'+sw('#fff')+', merah muda di atas 10,0'+sw('#ec4899')+'. Cocok untuk titrasi asam lemah dan basa kuat.'),
+  fcD('Lakmus','Merah pada larutan asam'+sw('#dc2626')+', biru pada larutan basa'+sw('#2563eb')+'. Trayeknya lebar, sekitar pH 5–8, jadi hanya menunjukkan asam atau basa.'),
+  fcD('Cara memilih indikator titrasi','Pilih indikator yang trayek pH-nya mencakup pH titik ekuivalen. Asam kuat + basa kuat (pH 7): bromtimol biru. Asam lemah + basa kuat (pH &gt; 7): fenolftalein.'),
+  fcD('Sampel diuji dengan metil jingga kuning dan fenolftalein tak berwarna','pH sampel antara 4,4 dan 8,3. Larutan itu asam lemah, netral, atau basa sangat lemah.','Persempit pH-nya dari dua trayek.')]},
+ {id:'volta',name:'Deret Volta',ico:'⚡',cards:[
+  fcD('Deret Volta (kiri ke kanan)','Li – K – Ba – Ca – Na – Mg – Al – Mn – Zn – Cr – Fe – Cd – Co – Ni – Sn – Pb – (H) – Sb – Bi – Cu – Hg – Ag – Pt – Au','Hafalkan urutannya dulu.'),
+  fcD('Sifat logam di kiri deret','Reduktor kuat, mudah dioksidasi (melepas elektron), mudah berkarat atau bereaksi. Li paling mudah teroksidasi.'),
+  fcD('Sifat logam di kanan deret','Sukar dioksidasi, ionnya oksidator kuat. Au dan Pt paling tahan korosi.'),
+  fcD('Logam di kiri H dalam deret Volta','Dapat mendesak H₂ dari asam encer. Contoh: Zn + 2HCl → ZnCl₂ + H₂.'),
+  fcD('Cu + HCl encer: bereaksi atau tidak?','Tidak. Cu di kanan H, sehingga tidak dapat mereduksi H⁺.'),
+  fcD('Zn + Cu²⁺ → Zn²⁺ + Cu: spontan?','Ya. Zn di kiri Cu, jadi Zn mendesak Cu dari larutannya.'),
+  fcD('Cu + Zn²⁺: spontan?','Tidak. Logam di kanan tidak dapat mendesak ion logam di kirinya.','Aturan: kiri mendesak kanan.'),
+  fcD('Pada sel volta, logam mana jadi anode?','Logam yang lebih kiri dalam deret Volta (potensial reduksi lebih kecil). Di anode terjadi oksidasi.')]},
+ {id:'gf',name:'Gugus fungsi & tata nama',ico:'🧬',cards:[
+  fcD('Alkohol','Gugus –OH. Nama: alkanol (akhiran -ol). Contoh: etanol C₂H₅OH.'),
+  fcD('Eter','Gugus –O– di antara dua alkil. Nama: alkoksi alkana. Contoh: metoksimetana CH₃OCH₃.'),
+  fcD('Aldehida','Gugus –CHO di ujung rantai. Nama: alkanal. Contoh: etanal CH₃CHO.'),
+  fcD('Keton','Gugus –CO– di tengah rantai. Nama: alkanon. Contoh: propanon CH₃COCH₃.'),
+  fcD('Asam karboksilat','Gugus –COOH. Nama: asam alkanoat. Contoh: asam etanoat CH₃COOH.'),
+  fcD('Ester','Gugus –COO– di antara dua rantai. Nama: alkil alkanoat. Contoh: metil etanoat CH₃COOCH₃.'),
+  fcD('Isomer gugus fungsi: alkohol dan eter','Rumus sama CₙH₂ₙ₊₂O. Contoh C₂H₆O: etanol dan metoksimetana.'),
+  fcD('Isomer gugus fungsi: aldehida dan keton','Rumus sama CₙH₂ₙO. Contoh C₃H₆O: propanal dan propanon.'),
+  fcD('Isomer gugus fungsi: asam karboksilat dan ester','Rumus sama CₙH₂ₙO₂. Contoh C₂H₄O₂: asam etanoat dan metil metanoat.'),
+  fcD('Rumus umum hidrokarbon','Alkana CₙH₂ₙ₊₂ (-ana), alkena CₙH₂ₙ (-ena), alkuna CₙH₂ₙ₋₂ (-una).'),
+  fcD('Urutan memberi nama senyawa bercabang','Rantai induk terpanjang, nomor dari ujung yang memberi cabang bernomor terkecil, cabang diurutkan abjad.')]},
+ {id:'kunci',name:'Konsep kunci',ico:'🔑',cards:[
+  fcD('Isotop, isobar, isoton','Isotop: nomor atom sama. Isobar: nomor massa sama. Isoton: jumlah neutron sama.'),
+  fcD('Aturan oktet','Atom stabil jika kulit terluar berisi 8 elektron (duplet untuk H dan He).'),
+  fcD('Bentuk molekul menurut VSEPR','Pasangan elektron saling tolak sejauh mungkin. PEB menolak lebih kuat dari PEI, sehingga sudut menyempit (CH₄ 109,5°, NH₃ 107°, H₂O 104,5°).'),
+  fcD('Eksoterm dan endoterm','Eksoterm: melepas kalor, ΔH negatif, suhu lingkungan naik. Endoterm: menyerap kalor, ΔH positif, suhu lingkungan turun.'),
+  fcD('Hukum Hess','ΔH hanya bergantung pada keadaan awal dan akhir. Balik reaksi: tanda ΔH dibalik. Kali n: ΔH dikali n.'),
+  fcD('Dua rumus ΔH reaksi','Dari ΔH°f: Σ produk − Σ reaktan. Dari energi ikatan: Σ putus − Σ terbentuk.','Jangan tertukar arahnya.'),
+  fcD('Menentukan orde dari data','Bandingkan dua percobaan yang hanya mengubah satu konsentrasi. Jika konsentrasi ×a dan laju ×b, maka aᵐ = b.'),
+  fcD('Orde reaksi dan koefisien','Orde diperoleh dari percobaan, tidak selalu sama dengan koefisien reaksi.'),
+  fcD('Efek katalis','Menurunkan Ea lewat jalur alternatif. Tidak mengubah ΔH dan tidak mengubah jumlah produk akhir.'),
+  fcD('Aturan suhu dan laju','v akhir = v awal × n^(ΔT/X). Contoh: tiap naik 10 °C laju ×2, naik 30 °C berarti ×8.'),
+  fcD('Ikatan hidrogen','H terikat pada F, O, atau N berinteraksi dengan PEB F, O, atau N molekul lain. Penyebab titik didih H₂O, NH₃, dan HF tinggi.')]}
+];
+var fcSel='ind',fcShuf=false;
+function viewFlash(mats){
+  var dk=FC_DECKS.filter(function(d){return d.id===fcSel})[0]||FC_DECKS[0];
+  var h='<div class="page"><header><span class="kicker">Hafalan cepat</span><h1 class="title" style="margin-top:6px">Flashcards</h1><p class="muted" style="margin-top:8px;max-width:60ch">Pilih satu dek, tebak dulu, lalu balik kartunya. Pintasan: <kbd>Spasi</kbd> membalik, <kbd>←</kbd> <kbd>→</kbd> pindah kartu.</p></header><div class="chips-row" role="group" aria-label="Pilih dek">'+FC_DECKS.map(function(d){return '<button class="fchip" data-d="'+d.id+'" aria-pressed="'+(d.id===dk.id)+'">'+d.ico+' '+d.name+' ('+d.cards.length+')</button>'}).join('')+'<button class="fchip" id="fcS" aria-pressed="'+fcShuf+'">'+(fcShuf?'✓ ':'')+'Acak kartu</button></div><section class="card" id="fcRoot" aria-label="Dek '+esc(dk.name)+'"></section></div>';
+  main.innerHTML=h;
+  $$('[data-d]',main).forEach(function(b){b.addEventListener('click',function(){fcSel=b.dataset.d;viewFlash(mats)})});
+  $('#fcS').addEventListener('click',function(){fcShuf=!fcShuf;viewFlash(mats)});
+  mountFlash($('#fcRoot'),fcShuf?shuffle(dk.cards):dk.cards);
+}
+
+/* ---------- Rumus: \ce{} (mhchem) + TeX lewat MathJax SVG, dengan fallback Unicode ---------- */
+var CF_SUB={'₀':0,'₁':1,'₂':2,'₃':3,'₄':4,'₅':5,'₆':6,'₇':7,'₈':8,'₉':9},CF_SUP={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁺':'+','⁻':'-','ᵐ':'m','ⁿ':'n'};
+function cfSub(s){return s.replace(/[₀-₉]/g,function(c){return CF_SUB[c]})}
+function cfSup(s){return s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ᵐⁿ]/g,function(c){return CF_SUP[c]})}
+var CF_EL='[A-Z][a-z]?',CF_RE=new RegExp([
+  '([⁰¹²³⁴⁵⁶⁷⁸⁹]+)([₀-₉]+)('+CF_EL+')(?![a-z])',                                     /* 1-3 isotop */
+  '(\\d+(?:[,.]\\d+)?)\\s*×\\s*10([⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)',                              /* 4-5 notasi ilmiah */
+  '(?<![A-Za-z])((?:(?:kJ|mL|kg|mol|atm|Pa|J|M|s|g|L|K|m|°C)(?:⁻?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?\\s+)*(?:kJ|mL|kg|mol|atm|Pa|J|M|s|g|L|K|m|°C)⁻?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)(?![A-Za-z⁺⁻])', /* 6 satuan */
+  '(?<![A-Za-z])((?:'+CF_EL+'|\\((?:'+CF_EL+'[₀-₉]*)+\\))[₀-₉]*(?:(?:'+CF_EL+'|\\((?:'+CF_EL+'[₀-₉]*)+\\))[₀-₉]*)*)([⁰¹²³⁴⁵⁶⁷⁸⁹]*[⁺⁻])?(\\((?:s|l|g|aq)\\))?(?![a-z])', /* 7-9 rumus */
+  '\\[([A-Z])\\]([ᵐⁿ]|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)',                                               /* 10-11 orde */
+  'Δ([HTSG])(°)?([fcdnr](?![a-z]))?'                                           /* 12-14 delta */
+].join('|'),'g');
+function cfExplicit(t){
+  if(t.indexOf('\\(')>=0)return t;
+  t=t.replace(/\\ce\{((?:[^{}]|\{[^{}]*\})*)\}/g,function(m,b){return '\\(\\ce{'+b+'}\\)'});
+  t=t.replace(/\$\$((?:(?!\n[ \t]*\n)[\s\S])+?)\$\$/g,function(m,b){return '\\(\\displaystyle '+b.replace(/\s+/g,' ').trim()+'\\)'});
+  return t.replace(/(^|[^\\$])\$(?![\s$])((?:\\.|[^$\\\n])+?)(?<![\s\\])\$(?![\d$])/g,function(m,pre,b){return pre+'\\('+b+'\\)'});
+}
+function chemify(t){
+  if(!/[₀-₉⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ᵐⁿΔ×(\\$]/.test(t))return t;
+  t=cfExplicit(t);if(t.indexOf('\\(')>=0&&!/[₀-₉⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]/.test(t))return t;
+  return t.replace(CF_RE,function(m,a1,a2,a3,s1,s2,u,f,c,p,o1,o2,d1,d2,d3){
+    if(a1)return '\\(\\ce{^{'+cfSup(a1)+'}_{'+cfSub(a2)+'}'+a3+'}\\)';
+    if(s1)return '\\('+s1.replace(',','{,}')+'\\times10^{'+cfSup(s2)+'}\\)';
+    if(u)return '\\(\\mathrm{'+u.replace(/\s+/g,'\\,').replace(/°C/g,'^\\circ C').replace(/([⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g,function(x){return '^{'+cfSup(x)+'}'})+'}\\)';
+    if(f){if(!(/[₀-₉]/.test(f)||c||p))return m;return '\\(\\ce{'+cfSub(f)+(c?'^{'+cfSup(c)+'}':'')+(p||'')+'}\\)'}
+    if(o1)return '\\([\\mathrm{'+o1+'}]^{'+cfSup(o2)+'}\\)';
+    return '\\(\\Delta '+(d1)+(d2?'^{\\circ}':'')+(d3?'_{\\mathrm{'+d3+'}}':'')+'\\)';
+  });
+}
+var cfReady=false,cfQ=[],cfT=0,cfObs=null,CF_SKIP='script,style,textarea,input,svg,mjx-container,[data-nomath],[contenteditable="true"]';
+function cfWalk(n,out){
+  if(n.nodeType===3){if(n.parentElement&&!n.parentElement.closest(CF_SKIP)){var v=chemify(n.nodeValue);if(v!==n.nodeValue){n.nodeValue=v;out.add(n.parentElement)}}return}
+  if(n.nodeType!==1||n.closest(CF_SKIP))return;
+  var w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT,{acceptNode:function(x){return x.parentElement&&x.parentElement.closest(CF_SKIP)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}}),x,L=[];
+  while((x=w.nextNode()))L.push(x);
+  L.forEach(function(t){var v=chemify(t.nodeValue);if(v!==t.nodeValue){t.nodeValue=v;out.add(t.parentElement)}});
+}
+function renderMath(root){cfQ.push(root||document.body);cfSched()}
+function cfSched(){if(!cfReady||cfT)return;cfT=requestAnimationFrame(cfRun)}
+function cfRun(){
+  cfT=0;var q=cfQ;cfQ=[];if(cfObs)cfObs.disconnect();
+  var out=new Set();q.forEach(function(n){if(document.contains(n))cfWalk(n,out)});
+  var els=Array.from(out).filter(function(e){return document.contains(e)});
+  var done=function(){if(cfObs)cfObs.observe(document.body,{childList:true,subtree:true,characterData:true});if(cfQ.length)cfSched()};
+  if(!els.length)return done();
+  try{MathJax.typesetPromise(els).then(done,done)}catch(e){done()}
+}
+(function(){
+  if(!window.MutationObserver)return;
+  cfObs=new MutationObserver(function(ms){
+    ms.forEach(function(m){
+      if(m.type==='characterData'){cfQ.push(m.target)}
+      else m.addedNodes.forEach(function(n){if(!(n.nodeType===1&&(n.tagName==='MJX-CONTAINER'||n.closest('mjx-container'))))cfQ.push(n)})
+    });cfSched();
+  });
+  window.addEventListener('cf-math-ready',function(){cfReady=true;cfObs.observe(document.body,{childList:true,subtree:true,characterData:true});renderMath(document.body)});
+  if(window.__cfMathOK)window.dispatchEvent(new Event('cf-math-ready'));
+})();
+
 /* ---------- Parser upload: teks -> bab, subbab, soal ---------- */
 var BUL=/^\s*([-•*▪●]|\d{1,2}[.)]|[A-Ea-e][.)])\s+/;
 function normText(t){return String(t).replace(/\r\n?/g,'\n').replace(/ /g,' ').replace(/[ \t]+\n/g,'\n')}
@@ -1345,12 +1592,18 @@ function parseQuestions(text){
 }
 
 /* Susun ulang baris hasil PDF: gabungkan baris yang terpotong, pertahankan butir dan baris "Istilah: arti". */
+/* true bila ada $ pembuka yang belum ditutup (uang seperti $5 tidak dihitung) */
+function mathOpen(t){
+  var r=String(t).replace(/\$\$[\s\S]*?\$\$/g,'').replace(/(^|[^\\$])\$(?![\s$])(?:\\.|[^$\\])+?(?<![\s\\])\$(?![\d$])/g,'$1');
+  return /(^|[^\\])\$\$/.test(r)||/(^|[^\\$])\$(?![\s\d$])/.test(r);
+}
 function reflow(lines){
   var out=[],cur='';
   function flush(){if(cur.trim())out.push(cur.trim());cur=''}
   lines.forEach(function(raw){
     var l=raw.replace(/\s+/g,' ').trim();
     if(!l){flush();out.push('');return}
+    if(cur&&mathOpen(cur)&&cur.length<900){cur+=' '+l;return}   /* $ masih terbuka: sambung ke baris berikutnya */
     var term=/^[^:]{2,40}:\s+\S/.test(l)&&l.length<200;
     if(BUL.test(l)||term){flush();cur=l;return}
     if(!cur)cur=l;else if(/-$/.test(cur)&&/^[a-z]/.test(l))cur=cur.slice(0,-1)+l;else cur+=' '+l;
