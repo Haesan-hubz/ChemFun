@@ -1534,11 +1534,11 @@ function chemify(t){
 }
 var cfReady=false,cfQ=[],cfT=0,cfObs=null,CF_SKIP='script,style,textarea,input,svg,mjx-container,[data-nomath],[contenteditable="true"]';
 function cfWalk(n,out){
-  if(n.nodeType===3){if(n.parentElement&&!n.parentElement.closest(CF_SKIP)){var v=chemify(n.nodeValue);if(v!==n.nodeValue){n.nodeValue=v;out.add(n.parentElement)}}return}
+  if(n.nodeType===3){if(n.parentElement&&!n.parentElement.closest(CF_SKIP)){var v=chemify(n.nodeValue);if(v!==n.nodeValue){n.nodeValue=v;out.add(n.parentElement)}else if(v.indexOf('\\(')>=0)out.add(n.parentElement)}return}
   if(n.nodeType!==1||n.closest(CF_SKIP))return;
   var w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT,{acceptNode:function(x){return x.parentElement&&x.parentElement.closest(CF_SKIP)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}}),x,L=[];
   while((x=w.nextNode()))L.push(x);
-  L.forEach(function(t){var v=chemify(t.nodeValue);if(v!==t.nodeValue){t.nodeValue=v;out.add(t.parentElement)}});
+  L.forEach(function(t){var v=chemify(t.nodeValue);if(v!==t.nodeValue){t.nodeValue=v;out.add(t.parentElement)}else if(v.indexOf('\\(')>=0)out.add(t.parentElement)});
 }
 function renderMath(root){cfQ.push(root||document.body);cfSched()}
 function cfSched(){if(!cfReady||cfT)return;cfT=requestAnimationFrame(cfRun)}
